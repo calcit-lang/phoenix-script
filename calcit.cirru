@@ -47,8 +47,8 @@
             let
                 raw-key-api $ contract/expect-object |Key js/Key
                 key-api $ js-cast raw-key-api 'app.main/KeyHost
-              .!on key-api |tab (js-array |option) get-recent!
-              .!on key-api |m (js-array |control |option) maximize-current!
+              .!on key-api |tab (calcit.js/js-array |option) get-recent!
+              .!on key-api |m (calcit.js/js-array |control |option) maximize-current!
               , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
@@ -59,7 +59,7 @@
                 raw-window-api $ contract/expect-object |Window js/Window
                 window-api $ js-cast raw-window-api 'app.main/WindowHost
                 windows $ contract/expect-object |Window.recent $ .!recent window-api
-                recent-window $ aget windows 1
+                recent-window $ calcit.js/aget windows 1
               if (js-present? recent-window)
                 let
                     raw-focused-window $ contract/expect-object |Window.recent[1] recent-window
@@ -89,7 +89,7 @@
                 raw-window-api $ contract/expect-object |Window js/Window
                 window-api $ js-cast raw-window-api 'app.main/WindowHost
                 windows $ contract/expect-object |Window.recent $ .!recent window-api
-                recent-window $ aget windows 0
+                recent-window $ calcit.js/aget windows 0
               if (js-present? recent-window)
                 let
                     raw-current-window $ contract/expect-object |Window.recent[0] recent-window
