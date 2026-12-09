@@ -1,21 +1,15 @@
 # Phoenix script in Calcit
 
 Scripts for [Phoenix](https://github.com/kasper/phoenix), built with Calcit
-0.61.0 and the JavaScript backend.
+0.62.0-alpha.4 and the JavaScript backend.
 
-使用者影响：本轮源码配对正式 Calcit CLI/runtime **0.61.0**，
-并使用正式 JS-FFI `0.2.37`。请同步安装 CLI/runtime，再重新生成 bundle，不混用旧 alpha。
-快捷键、窗口顺序和 bundle 用法不变；此前迁移的 `js-cast` 继续
-在真正宿主边界检查 log/on/recent/focus/maximize 能力，非法宿主对象会提前拒绝。
-此前已由官方 formatter 更新类型语法，宿主边界继续使用各自的能力类型；
-保留宿主 fixture、原模块及
-压缩 bundle 回放断言，不新增包装、强转、测试脚本或框架。新解析出的 npm 版本须已发布至少 60 分钟，无单包豁免；已有 immutable 锁版本不重新计算年龄。
-本轮只在仓库内构建 `dist/phoenix.js` 并验证隔离宿主 fixture，不自动安装到
-`~/.phoenix.js`，也不代表已验收用户机器上的真实 Phoenix 会话。此本机配置包没有网页或 COS 部署。
+使用者影响：CLI 和 `@calcit/procs` 配对升级至 **0.62.0-alpha.4**；使用前请同步安装这两个版本并重新生成 bundle。快捷键、窗口顺序和宿主对象校验保持不变。JS-FFI 使用正式 tag `0.2.42`；该 tag 自身仍声明 alpha.3，本项目在 alpha.4 下验证实际使用的入口，并非声称整个 JS-FFI 已完成 alpha.4 迁移。
+
+CI 保留完整 strict、零弱类型和原宿主/bundle 回归。测试使用合成 Phoenix 宿主，不操作真实窗口；构建只写入仓库的 `dist/phoenix.js`，不会安装到用户的 `~/.phoenix.js`，也没有网页或 COS 部署。npm 新解析的版本仍须已发布至少 60 分钟。
 
 ## Setup
 
-Install Phoenix, Calcit 0.61.0, Node.js 24, and Yarn 4. Then install both
+Install Phoenix, Calcit 0.62.0-alpha.4, Node.js 24, and Yarn 4. Then install both
 Calcit and JavaScript dependencies:
 
 Use canonical `calcit.cirru` and `deps.cirru`; CI rejects retired
@@ -70,4 +64,4 @@ external-object capabilities. Inspect the current contracts with
 
 `docs/architectures/phoenix-ffi.cirru` is a historical, fully implemented architecture
 proposal, not a current migration scaffold. Its old type notation is retained as
-history; use the current Snapshot queries for 0.61.0 contracts.
+history; use the current Snapshot queries for the active contracts.
