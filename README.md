@@ -1,15 +1,15 @@
 # Phoenix script in Calcit
 
 Scripts for [Phoenix](https://github.com/kasper/phoenix), built with Calcit
-0.62.0-alpha.4 and the JavaScript backend.
+0.62.0-alpha.5 and the JavaScript backend.
 
-使用者影响：CLI 和 `@calcit/procs` 配对升级至 **0.62.0-alpha.4**；使用前请同步安装这两个版本并重新生成 bundle。快捷键、窗口顺序和宿主对象校验保持不变。JS-FFI 使用正式 tag `0.2.42`；该 tag 自身仍声明 alpha.3，本项目在 alpha.4 下验证实际使用的入口，并非声称整个 JS-FFI 已完成 alpha.4 迁移。
+使用者影响：CLI 和 `@calcit/procs` 配对升级至 **0.62.0-alpha.5**，`calcit-lang/js-ffi` 升级至 `0.2.44`；使用前请同步安装这两个版本并重新生成 bundle。快捷键、窗口顺序和宿主对象校验保持不变。`.yarnrc.yml` 为新发布的 `@calcit/procs@0.62.0-alpha.5` 添加了 `npmPreapprovedPackages` 预批准条目，其余包继续遵守 `npmMinimalAgeGate: 60`。
 
-CI 保留完整 strict、零弱类型和原宿主/bundle 回归。测试使用合成 Phoenix 宿主，不操作真实窗口；构建只写入仓库的 `dist/phoenix.js`，不会安装到用户的 `~/.phoenix.js`，也没有网页或 COS 部署。npm 新解析的版本仍须已发布至少 60 分钟。
+CI 保留完整 strict、零弱类型和原宿主/bundle 回归。测试使用合成 Phoenix 宿主，不操作真实窗口；构建只写入仓库的 `dist/phoenix.js`，不会安装到用户的 `~/.phoenix.js`，也没有网页或 COS 部署。
 
 ## Setup
 
-Install Phoenix, Calcit 0.62.0-alpha.4, Node.js 24, and Yarn 4. Then install both
+Install Phoenix, Calcit 0.62.0-alpha.5, Node.js 24, and Yarn 4. Then install both
 Calcit and JavaScript dependencies:
 
 Use canonical `calcit.cirru` and `deps.cirru`; CI rejects retired
