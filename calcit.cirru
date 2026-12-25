@@ -3,10 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :node)
-      :feature-policy $ {}
-      :modules $ [] |js-ffi/
-      :type-slots $ {}
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :node)
+      :modules $ []
   :files $ {} $ 'app.main
     %{} 'FileEntry
       :defs $ {}
@@ -16,14 +14,12 @@
             .on $ Fn app.main/KeyHost String JsObject
               Fn $ -> Unit
               -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object)
           :schema $ quote Trait
         'PhoenixHost $ %{} 'CodeEntry
           :doc "|Typed capability for the Phoenix logging global."
           :code $ quote $ deftrait PhoenixHost
             .log $ Fn app.main/PhoenixHost String $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object)
           :schema $ quote Trait
         'PhoenixWindowHost $ %{} 'CodeEntry
@@ -31,14 +27,12 @@
           :code $ quote $ deftrait PhoenixWindowHost
             .focus $ Fn app.main/PhoenixWindowHost $ -> Unit
             .maximize $ Fn app.main/PhoenixWindowHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object)
           :schema $ quote Trait
         'WindowHost $ %{} 'CodeEntry
           :doc "|Typed capability for reading the Phoenix recent-window list."
           :code $ quote $ deftrait WindowHost
             .recent $ Fn app.main/WindowHost $ -> JsObject
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object)
           :schema $ quote Trait
         'bind-events! $ %{} 'CodeEntry
@@ -50,7 +44,6 @@
               .!on key-api |tab (calcit.js/js-array |option) get-recent!
               .!on key-api |m (calcit.js/js-array |control |option) maximize-current!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
         'get-recent! $ %{} 'CodeEntry
           :doc "|Focus the second recent Phoenix window when present."
@@ -67,7 +60,6 @@
                   .!focus focused-window
                   , &unit
                 , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
         'log! $ %{} 'CodeEntry (:doc "|Validate Phoenix.log and write one message.")
           :code $ quote $ defn log! (message)
@@ -76,11 +68,9 @@
                 phoenix $ js-cast raw-phoenix 'app.main/PhoenixHost
               .!log phoenix message
               , &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit) (:features :js-ffi)
         'main! $ %{} 'CodeEntry (:doc "|Start the Phoenix key bindings.")
           :code $ quote $ defn main! () (bind-events!)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
         'maximize-current! $ %{} 'CodeEntry
           :doc "|Maximize the first recent Phoenix window when present."
@@ -97,13 +87,10 @@
                   .!maximize current-window
                   , &unit
                 , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
         'reload! $ %{} 'CodeEntry
           :doc "|Re-register the Phoenix key bindings after reload."
           :code $ quote $ defn reload! () (bind-events!)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require $ js-ffi.contract :as contract
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require (js-ffi.contract :as contract)
