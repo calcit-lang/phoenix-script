@@ -1,7 +1,9 @@
 # Phoenix script in Calcit
 
 Scripts for [Phoenix](https://github.com/kasper/phoenix), built with Calcit
-0.62.0-alpha.5 and the JavaScript backend.
+0.79.0 and the JavaScript backend.
+
+Source: <a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/phoenix-script" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
 
 使用者影响：CLI 和 `@calcit/procs` 配对升级至 **0.62.0-alpha.5**，`calcit-lang/js-ffi` 升级至 `0.2.44`；使用前请同步安装这两个版本并重新生成 bundle。快捷键、窗口顺序和宿主对象校验保持不变。`.yarnrc.yml` 为新发布的 `@calcit/procs@0.62.0-alpha.5` 添加了 `npmPreapprovedPackages` 预批准条目，其余包继续遵守 `npmMinimalAgeGate: 60`。
 
